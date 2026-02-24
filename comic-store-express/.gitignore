@@ -1,0 +1,18 @@
+# Dipendenze
+node_modules/
+
+# Segreti e Variabili d'ambiente
+.env
+
+# Build e file generati (se compili TS in JS)
+dist/
+build/
+
+# Log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema Operativo
+.DS_Store
+Thumbs.db

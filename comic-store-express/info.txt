@@ -1,0 +1,16 @@
+mio-progetto/
+├── .env                
+├── .gitignore          
+├── .dockerignore       # NUOVO: Evita di copiare file inutili nel container (es. node_modules)
+├── Dockerfile          # NUOVO: Le istruzioni per creare l'immagine della tua app Node.js
+├── docker-compose.yml  # NUOVO: Il file YAML per gestire l'app e i servizi correlati (es. DB)
+├── package.json        
+├── server.js           
+└── src/                
+    ├── config/         
+    ├── controllers/    
+    ├── middlewares/    
+    ├── models/         
+    ├── routes/         
+    ├── services/       
+    └── utils/

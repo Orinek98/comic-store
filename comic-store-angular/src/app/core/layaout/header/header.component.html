@@ -1,0 +1,90 @@
+<header class="flex items-center p-4 bg-gray-800 text-white">
+    <div class="basis-2/5 flex justify-center">
+        <a routerLink="/">
+            <img src="/assets/images/logo.png" alt="Logo Negozio" class="w-24 h-12 object-contain">
+        </a>
+    </div>
+    <nav class="nav-links">
+        <div class="nav-item-container">
+            <a routerLink="/fumetti" routerLinkActive="active" class="nav-item">Fumetti</a>
+
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <ul class="submenu-links">
+                        <li><a routerLink="/fumetti/marvel" routerLinkActive="active" class="nav-subitem">Marvel</a>
+                        </li>
+                        <li><a routerLink="/fumetti/dc" routerLinkActive="active" class="nav-subitem">DC</a></li>
+                        <li><a routerLink="/fumetti/bonelli" routerLinkActive="active" class="nav-subitem">Bonelli</a>
+                        </li>
+                    </ul>
+
+                    <div class="last-item-preview">
+                        <span class="preview-badge">Ultima Uscita</span>
+                        <div class="placeholder-card">
+                            <img src="/assets/images/ultima-uscita.jpg" alt="Copertina Ultima Uscita"
+                                class="w-16 h-24 object-cover">
+                            <p>Pippo</p>
+                            <div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item-container">
+            <a routerLink="/manga" routerLinkActive="active" class="nav-item">Manga</a>
+
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <ul class="submenu-links">
+                        <li><a routerLink="/manga/marvel" routerLinkActive="active" class="nav-subitem">Star Comics</a>
+                        </li>
+                        <li><a routerLink="/manga/dc" routerLinkActive="active" class="nav-subitem">Planet Manga</a></li>
+                        <li><a routerLink="/manga/bonelli" routerLinkActive="active" class="nav-subitem">J-Pop</a>
+                        </li>
+                    </ul>
+
+                    <div class="last-item-preview">
+                        <span>Ultima Uscita</span>
+                        <div>
+                            <img src="/assets/images/ultima-uscita.jpg" alt="Copertina Ultima Uscita"
+                                class="w-16 h-24 object-cover">
+                            <p>Pippo</p>
+                            <div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <div class="nav-item-container">
+            <a routerLink="/carte" routerLinkActive="active" class="nav-item">Carte da Gioco</a>
+
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <ul class="submenu-links">
+                        <li><a routerLink="/carte/mtg" routerLinkActive="active" class="nav-subitem">Magic The Gathering</a>
+                        </li>
+                        <li><a routerLink="/carte/one-piece" routerLinkActive="active" class="nav-subitem">One Piece</a></li>
+                        <li><a routerLink="/carte/lorcana" routerLinkActive="active" class="nav-subitem">Lorcana</a>
+                        </li>
+                    </ul>
+
+                    <div class="last-item-preview">
+                        <span>Ultima Uscita</span>
+                        <div>
+                            <img src="/assets/images/ultima-uscita.jpg" alt="Copertina Ultima Uscita"
+                                class="w-16 h-24 object-cover">
+                            <p>Pippo</p>
+                            <div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a routerLink="/carte" routerLinkActive="active" class="nav-item">Giochi da tavolo</a>
+        <a routerLink="/carte" routerLinkActive="active" class="nav-item">Action Figures & gadgets</a>
+        <a routerLink="/carte" routerLinkActive="active" class="nav-item">Tornei</a>
+    </nav>
+</header>

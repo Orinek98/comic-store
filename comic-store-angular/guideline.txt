@@ -1,0 +1,69 @@
+src/
+└── app/
+    ├── app.component.ts      (Root component: contiene solo <router-outlet>)
+    ├── app.config.ts         (Configurazione globale: Routing, HTTP Client)
+    ├── app.routes.ts         (Definizione delle rotte principali)
+    │
+    ├── core/                 (Tutto ciò che serve "una volta sola", Singletons)
+    │   ├── auth/             (Gestione login/token)
+    │   ├── interceptors/     (Per aggiungere il Token alle chiamate HTTP)
+    │   ├── guards/           (Protezione rotte: es. admin-only)
+    │   └── services/         (Servizi globali come `api.service.ts`)
+    │
+    ├── shared/               (Cose riutilizzabili ovunque)
+    │   ├── components/       (Componenti "stupidi": Button, ComicCard, StarRating)
+    │   ├── pipes/            (Es: accorciare descrizioni lunghe, formattare prezzi)
+    │   └── directives/       (Es: evidenziare prodotti in offerta)
+    │
+    ├── models/               (Interfacce TypeScript - IL CONTRATTO DEI DATI)
+    │   ├── comic.model.ts    (Interfaccia del fumetto)
+    │   ├── user.model.ts
+    │   └── cart.model.ts
+    │
+    ├── layout/               (Scheletro del sito)
+    │   ├── header/           (Contiene la Navbar e l'icona del carrello)
+    │   ├── footer/
+    │   └── main-layout/      (Wrapper per le pagine standard)
+    │
+    └── features/             (Le "pagine" o moduli funzionali - Lazy Loaded)
+        ├── home/             (Landing page con i "Bestseller")
+        ├── catalog/          (Lista fumetti con filtri: Shonen, Seinen, Marvel...)
+        ├── product-detail/   (Pagina del singolo fumetto)
+        ├── cart/             (Pagina carrello)
+        ├── checkout/         (Pagamento e form spedizione)
+        └── admin/            (Pannello per aggiungere fumetti - protetto da Guard)
+
+
+
+src/
+└── app/
+    ├── core/                  # Elementi singleton, layout base e sicurezza
+    │   ├── guards/            # Es. auth.guard.ts (per proteggere l'area utente)
+    │   ├── interceptors/      # Es. token.interceptor.ts (per le chiamate API)
+    │   └── layout/            # HeaderComponent, FooterComponent
+    │
+    ├── shared/                # Componenti "stupidi" (UI) riutilizzabili ovunque
+    │   ├── components/        # ComicCardComponent, ButtonComponent, Loader
+    │   ├── pipes/             # Es. discount.pipe.ts (per calcolare sconti)
+    │   └── directives/        # Direttive custom (es. per immagini rotte)
+    │
+    ├── features/              # Le pagine vere e proprie dell'e-commerce
+    │   ├── home/              # Homepage con le ultime uscite
+    │   ├── catalog/           # Catalogo fumetti (filtri per Manga, Marvel, Bonelli...)
+    │   ├── cart/              # Pagina del carrello
+    │   ├── checkout/          # Processo di pagamento e spedizione
+    │   ├── user-profile/      # Storico ordini e dati utente
+    │   └── admin/             # Dashboard per inserire nuovi fumetti (protetta)
+    │
+    ├── models/                # Interfacce TypeScript
+    │   ├── fumetto.model.ts   # Interfaccia con id, titolo, autore, prezzo, isbn, ecc.
+    │   ├── cart.model.ts      # Interfaccia per gli elementi del carrello
+    │   └── user.model.ts      
+    │
+    ├── services/              # Logica di business e comunicazione col backend
+    │   ├── api.service.ts     # Chiamate generali (GET, POST, PUT, DELETE)
+    │   ├── fumetti.service.ts # Gestione recupero fumetti
+    │   └── cart.service.ts    # Gestione dello stato del carrello (Signal o BehaviorSubject)
+    │
+    ├── app.component.ts       # Root component
+    └── app.routes.ts          # Configurazione del routing principale

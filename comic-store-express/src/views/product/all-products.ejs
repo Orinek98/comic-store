@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo Prodotti | ComicStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main class="container">
+        <div class="list-header">
+            <h1>Gestione Inventario</h1>
+            
+            <form action="/products/search" method="GET" class="search-box">
+                <input type="text" name="query" placeholder="Cerca per SKU o Nome..." required>
+                <button type="submit">🔍 Modifica</button>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Codice (SKU)</th>
+                        <th>Nome Prodotto</th>
+                        <th>Categoria</th>
+                        <th>Disponibilità</th>
+                        <th>Prezzo</th>
+                        <th class="text-right">Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (listaProdotti.length > 0) { %>
+                        <% listaProdotti.forEach(p => { %>
+                            <tr>
+                                <td class="font-mono"><%= p.sku %></td>
+                                <td class="font-bold"><%= p.name %></td>
+                                <td><span class="badge"><%= p.category %></span></td>
+                                <td>
+                                    <span class="stock-pill <%= p.stock > 0 ? 'in' : 'out' %>">
+                                        <%= p.stock %> pz
+                                    </span>
+                                </td>
+                                <td>€ <%= p.price.toFixed(2) %></td>
+                                <td class="text-right">
+                                    <a href="/products/edit/<%= p._id %>" class="btn-icon">✏️ Modifica</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="6" class="text-center">Nessun prodotto in magazzino.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

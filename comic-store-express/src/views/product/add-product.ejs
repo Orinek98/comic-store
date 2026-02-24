@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuovo Prodotto | ComicStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>✨ Aggiungi Nuovo Prodotto</h1>
+                <p>Inserisci i dettagli per caricare un nuovo articolo a catalogo.</p>
+            </div>
+
+            <form action="/products/add" method="POST" class="add-product-form">
+                
+                <div class="form-section">
+                    <h3><span class="step-num">1</span> Informazioni Generali</h3>
+                    <div class="grid-inputs">
+                        <div class="form-group">
+                            <label>Nome Prodotto</label>
+                            <input type="text" name="name" placeholder="Es: Berserk Vol. 1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Codice SKU</label>
+                            <input type="text" name="sku" placeholder="Codice univoco" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Prezzo (€)</label>
+                            <input type="number" name="price" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Iniziale</label>
+                            <input type="number" name="stock" value="0" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label>URL Immagini (separate da virgola)</label>
+                        <textarea name="images" rows="2" placeholder="https://sito.it/foto1.jpg, https://sito.it/foto2.jpg"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span class="step-num">2</span> Categoria e Specifiche</h3>
+                    <div class="form-group">
+                        <label>Tipo di Prodotto</label>
+                        <select name="category" id="typeSelector" required onchange="updateDynamicFields()">
+                            <option value="">-- Seleziona una categoria --</option>
+                            <option value="comic_book">Fumetto / Manga</option>
+                            <option value="card">Carta TCG</option>
+                            <option value="action_figure">Action Figure</option>
+                        </select>
+                    </div>
+
+                    <div id="dynamic-fields" class="dynamic-container">
+                        <p class="placeholder-text">Seleziona una categoria per visualizzare i dettagli specifici.</p>
+
+                        <div id="fields_comic_book" class="dynamic-section">
+                            <div class="grid-inputs">
+                                <div class="form-group"><label>Editore</label><input type="text" name="details[publisher]"></div>
+                                <div class="form-group"><label>Autore</label><input type="text" name="details[author]"></div>
+                                <div class="form-group">
+                                    <label>Formato</label>
+                                    <select name="details[format]">
+                                        <option value="Paperback">Paperback</option>
+                                        <option value="Hardcover">Hardcover</option>
+                                        <option value="Digital">Digital</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tipo</label>
+                                    <select name="details[type]">
+                                        <option value="Manga">Manga</option>
+                                        <option value="Comic">Comic</option>
+                                        <option value="European">European</option>
+                                        <option value="Graphic Novel">Graphic Novel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="fields_card" class="dynamic-section">
+                            <div class="grid-inputs">
+                                <div class="form-group"><label>Gioco</label><input type="text" name="details[game]"></div>
+                                <div class="form-group"><label>Espansione</label><input type="text" name="details[expansion]"></div>
+                                <div class="form-group"><label>Rarità</label><input type="text" name="details[rarity]"></div>
+                                <div class="form-group"><label>Foil?</label><select name="details[foil]"><option value="false">No</option><option value="true">Sì</option></select></div>
+                            </div>
+                        </div>
+
+                        <div id="fields_action_figure" class="dynamic-section">
+                            <div class="grid-inputs">
+                                <div class="form-group"><label>Marca</label><input type="text" name="details[brand]"></div>
+                                <div class="form-group"><label>Scala</label><input type="text" name="details[scale]"></div>
+                                <div class="form-group"><label>Altezza (cm)</label><input type="number" name="details[height_cm]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Crea Prodotto</button>
+                    <a href="/products/show" class="btn-cancel">Annulla</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script>
+        function updateDynamicFields() {
+            const selectedType = document.getElementById('typeSelector').value;
+            const sections = document.querySelectorAll('.dynamic-section');
+            const placeholder = document.querySelector('.placeholder-text');
+
+            sections.forEach(s => s.classList.remove('active'));
+            placeholder.style.display = 'block';
+
+            if (selectedType) {
+                const target = document.getElementById('fields_' + selectedType);
+                if (target) {
+                    target.classList.add('active');
+                    placeholder.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

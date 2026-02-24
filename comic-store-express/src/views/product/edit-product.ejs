@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifica <%= product.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main class="container">
+        <form action="/products/update/<%= product._id %>" method="POST" class="product-detail-grid edit-mode">
+            
+            <section class="image-gallery">
+                <img src="https://<%= product.images[0] %>" id="mainImage" class="main-image">
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>URL Immagini (separati da virgola)</label>
+                    <textarea name="images" rows="4" oninput="updatePreview(this.value)"><%= product.images.join(', ') %></textarea>
+                </div>
+            </section>
+
+            <section class="info-panel">
+                <div class="header-edit">
+                    <span class="category-badge"><%= product.category %></span>
+                    <input type="text" name="name" class="input-title" value="<%= product.name %>" required>
+                </div>
+
+                <div class="grid-inputs">
+                    <div class="form-group">
+                        <label>SKU</label>
+                        <input type="text" name="sku" value="<%= product.sku %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Prezzo (€)</label>
+                        <input type="number" name="price" step="0.01" value="<%= product.price %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" name="stock" value="<%= product.stock %>" required>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="specific-details">
+                    <h3>Specifiche <%= product.category.replace('_', ' ') %></h3>
+                    
+                    <% if (product.category === 'comic_book') { %>
+                        <div class="form-group">
+                            <label>Editore</label>
+                            <input type="text" name="details[publisher]" value="<%= product.details.publisher %>">
+                        </div>
+                        <div class="form-group">
+                            <label>Autore</label>
+                            <input type="text" name="details[author]" value="<%= product.details.author %>">
+                        </div>
+                        <div class="form-group">
+                            <label>Formato</label>
+                            <select name="details[format]">
+                                <% ['Paperback', 'Hardcover', 'Digital'].forEach(f => { %>
+                                    <option value="<%= f %>" <%= product.details.format === f ? 'selected' : '' %>><%= f %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                    <% } %>
+
+                    <% if (product.category === 'card') { %>
+                        <div class="form-group">
+                            <label>Gioco</label>
+                            <input type="text" name="details[game]" value="<%= product.details.game %>">
+                        </div>
+                        <div class="form-group">
+                            <label>Rarità</label>
+                            <input type="text" name="details[rarity]" value="<%= product.details.rarity %>">
+                        </div>
+                    <% } %>
+                    </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-save">Salva Modifiche</button>
+                    <a href="/products/detail/<%= product._id %>" class="btn-cancel">Annulla</a>
+                </div>
+            </section>
+        </form>
+    </main>
+
+    <script>
+        function updatePreview(value) {
+            const firstUrl = value.split(',')[0].trim();
+            if(firstUrl) document.getElementById('mainImage').src = firstUrl;
+        }
+    </script>
+</body>
+</html>

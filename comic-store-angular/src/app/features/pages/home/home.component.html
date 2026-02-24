@@ -1,0 +1,30 @@
+<section class="hero-banner">
+  <h1>Benvenuto su NerdShop! </h1>
+  <p>Scopri le ultime uscite Manga, Carte Collezionabili e Action Figures.</p>
+  <a routerLink="/catalog" class="btn-primary">Vai al Catalogo</a>
+</section>
+
+<section class="latest-releases">
+  <h2>Le ultime novità del nostro catalogo</h2>
+
+  @if (isLoading()) {
+    <div class="spinner">
+      <p>Caricamento prodotti in corso...</p>
+    </div>
+  } @else {
+    <div class="products-grid">
+      
+      @for (product of latestProducts(); track product.id) {
+        
+        <app-product-card 
+          [product]="product"
+          [routerLink]="['/product', product.id]"
+          style="cursor: pointer;"
+        ></app-product-card>
+        
+      } @empty {
+        <p>Nessun prodotto disponibile al momento.</p>
+      }
+    </div>
+  }
+</section>

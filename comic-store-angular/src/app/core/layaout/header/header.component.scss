@@ -1,0 +1,112 @@
+// ... qui sopra c'è il codice della tua .navbar e del .logo-link
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+
+  /* Il contenitore che "sente" il mouse */
+  .nav-item-container {
+    position: relative; // Fondamentale! Fa da ancora per il dropdown assoluto
+    padding: 1.5rem 0;  // Estende l'area cliccabile per non far sparire il menu se ti muovi
+
+    .nav-item {
+      color: #cccccc;
+      text-decoration: none;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: color 0.3s;
+
+      &:hover, &.active {
+        color: #ffffff;
+      }
+    }
+
+    /* Il menu nascosto di default */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;         // Parte esattamente sotto la navbar
+      left: -50px;       // Lo sposta un po' a sinistra per centrarlo
+      width: 450px;      // Larghezza del Mega Menu
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      
+      /* Animazione di apparizione */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px); // Parte leggermente spostato verso il basso
+      transition: all 0.3s ease-in-out;
+      z-index: 100;
+    }
+
+    /* Quando passi il mouse sul contenitore, mostra il menu */
+    &:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  /* --- STILE INTERNO DEL MENU A TENDINA --- */
+  .dropdown-content {
+    display: flex;       // Divide a metà: sinistra e destra
+    padding: 1.5rem;
+    gap: 2rem;
+
+    .submenu-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;           // Prende metà spazio
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      a {
+        text-decoration: none;
+        color: #333333;
+        font-weight: 500;
+        transition: color 0.2s;
+
+        &:hover {
+          color: #e53935; // Diventa rosso al passaggio
+        }
+      }
+    }
+
+    .latest-item-preview {
+      flex: 1;           // Prende l'altra metà dello spazio
+      background-color: #f9f9f9;
+      padding: 1rem;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px dashed #cccccc; // Bordo tratteggiato temporaneo
+
+      .preview-badge {
+        display: block;
+        font-size: 0.8rem;
+        color: #e53935;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+      }
+
+      .placeholder-img {
+        width: 100px;
+        height: 150px;
+        background-color: #e0e0e0;
+        object-fit: cover;
+        margin-bottom: 0.5rem;
+        border-radius: 4px;
+      }
+
+      p {
+        margin: 0;
+        color: #333;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+    }
+  }
+}

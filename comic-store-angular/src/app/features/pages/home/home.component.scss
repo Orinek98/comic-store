@@ -1,0 +1,95 @@
+// Variabili di colore (potresti spostarle in un file globale styles.scss in futuro)
+$primary-color: #e53935; // Un rosso stile "Marvel"
+$text-light: #ffffff;
+$text-dark: #212121;
+$bg-dark: #1e1e1e;
+
+// Imposta il display a block per il contenitore principale del componente
+:host {
+  display: block;
+  padding: 2rem;
+  max-width: 1200px; // Evita che il sito diventi troppo largo su schermi enormi
+  margin: 0 auto;    // Centra il contenuto
+}
+
+/* --- Sezione Hero / Banner --- */
+.hero-banner {
+  background: linear-gradient(135deg, $bg-dark 0%, #3a3a3a 100%);
+  color: $text-light;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 4rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    color: #cccccc;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background-color: $primary-color;
+    color: $text-light;
+    padding: 0.8rem 2.5rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 50px; // Bottone arrotondato
+    transition: background-color 0.3s ease, transform 0.2s ease;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+      transform: translateY(-3px); // Effetto sollevamento al passaggio del mouse
+    }
+  }
+}
+
+/* --- Sezione Ultime Uscite --- */
+.latest-releases {
+  
+  h2 {
+    font-size: 2rem;
+    color: $text-dark;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid $primary-color;
+    display: inline-block;
+  }
+
+  /* --- Gestione Caricamento --- */
+  .spinner {
+    text-align: center;
+    padding: 4rem 0;
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+    
+    // Una semplice animazione CSS per far pulsare il testo
+    animation: pulse 1.5s infinite;
+  }
+
+  /* --- La Magia della Griglia --- */
+  .products-grid {
+    display: grid;
+    // Crea colonne da minimo 250px. Se c'è spazio, ne aggiunge di nuove o le allarga in proporzione (1fr)
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem; // Spazio tra una card e l'altra
+    align-items: stretch; // Assicura che tutte le card in una riga siano alte uguali
+  }
+}
+
+// Keyframes per l'animazione del caricamento
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}

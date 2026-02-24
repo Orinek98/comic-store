@@ -1,0 +1,40 @@
+<div class="page-container">
+  @if (isLoading()) {
+    <p>Caricamento dettagli prodotto...</p>
+  } @else {
+    
+    @if (product(); as p) {
+      
+      <section class="product-header">
+        <img [src]="p.cover" [alt]="p.title">
+        <div class="general-info">
+          <span class="badge">{{ p.category }}</span>
+          <h1>{{ p.title }}</h1>
+          <h2>{{ p.price | currency:'EUR' }}</h2>
+          <p>{{ p.description }}</p>
+          <button class="btn-buy">Aggiungi al Carrello</button>
+        </div>
+      </section>
+
+      <section class="product-specifics">
+        @switch (p.category) {
+          
+          @case ('ComicBook') {
+            <app-comic-book-detail [data]="$any(p)"></app-comic-book-detail>
+          }
+          
+          @case ('TCG') {
+            <app-tcg-detail [data]="$any(p)"></app-tcg-detail>
+          }
+          
+          @case ('ActionFigure') {
+            <app-action-figure-detail [data]="$any(p)"></app-action-figure-detail>
+          }
+        }
+      </section>
+
+    } @else {
+      <p>Nessun prodotto trovato con questo ID.</p>
+    }
+  }
+</div>
